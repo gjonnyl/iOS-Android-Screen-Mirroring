@@ -17,8 +17,8 @@ permissions:
 
 jobs:
   build-and-test:
-    name: macOS-15 Build, Regression Tests & Unsigned IPA Archive
-    runs-on: macos-15
+    name: macOS-15 Intel Build, Regression Tests & Unsigned IPA Archive
+    runs-on: macos-15-intel
 
     steps:
       - name: Checkout repository
