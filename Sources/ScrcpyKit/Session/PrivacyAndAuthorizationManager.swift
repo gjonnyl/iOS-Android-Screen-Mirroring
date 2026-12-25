@@ -71,7 +71,7 @@ public final class PrivacyAndAuthorizationManager: ObservableObject {
     }
 
     /// Parses read-only `dumpsys window windows` / `dumpsys window displays` snippets for `FLAG_SECURE` / DRM markers.
-    public static func parseProtectedStatus(from dumpsysOutput: String) -> ProtectedScreenStatus {
+    public nonisolated static func parseProtectedStatus(from dumpsysOutput: String) -> ProtectedScreenStatus {
         let lines = dumpsysOutput.components(separatedBy: .newlines)
         var focusedApp = ""
         var hasSecureFlag = false
@@ -100,7 +100,7 @@ public final class PrivacyAndAuthorizationManager: ObservableObject {
         return .unknown
     }
 
-    private static func extractPackageName(from line: String) -> String? {
+    private nonisolated static func extractPackageName(from line: String) -> String? {
         // Matches typical dumpsys tokens like `com.example.app/com.example.MainActivity`
         guard let regex = try? NSRegularExpression(pattern: #"([a-zA-Z0-9_]+(?:\.[a-zA-Z0-9_]+)+)/"#),
               let match = regex.firstMatch(in: line, range: NSRange(line.startIndex..., in: line)),
