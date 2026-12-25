@@ -537,6 +537,26 @@ do {
     assertEqual(merged[1].hasFlash, false, "Front camera flash false")
     assertEqual(merged[2].hasFlash, nil, "Unreported camera flash stays nil")
 
+    let flashVariants = """
+    Camera ID: rear
+      android.flash.info.available: true
+    Camera ID: front
+      android.flash.info.available: false
+    Camera "missing" static metadata:
+      android.flash.info.available (b0000): byte[1]
+    Camera "unknown" static metadata:
+      android.flash.info.available (b0000): byte[1] [2]
+    Camera "alternate" static metadata:
+      android.flash.info.available (1)
+    """
+    let variantFlashMap = CameraCapabilityProber.parseDumpsysCameraFlashAvailability(flashVariants)
+    assertEqual(variantFlashMap["rear"], true, "Explicit true is supported")
+    assertEqual(variantFlashMap["front"], false, "Explicit false is supported")
+    assertEqual(variantFlashMap["missing"], nil, "Metadata byte count alone is not flash availability")
+    assertEqual(variantFlashMap["unknown"], nil, "Unknown byte value is not flash availability")
+    assertEqual(variantFlashMap["alternate"], true, "Alternate available (1) format is supported")
+
+
     // scrcpy-server 4.1 camera CLI mutual-exclusion checks
     var camProf = CameraStreamProfile(
         cameraId: "0",

@@ -132,9 +132,13 @@ public enum CameraCapabilityProber {
 
             if let cid = activeCameraId, line.lowercased().contains("flash.info.available") {
                 let lower = line.lowercased()
-                if lower.contains("[1]") || lower.contains("true") || lower.contains("available (1)") {
+                // AOSP includes the field's element count (byte[1]) before its value.
+                // Match only an explicit terminal value, never the type/count token.
+                if lower.range(of: #"(?:^|[\s:=])(?:\[1\]|true)\s*$"#, options: .regularExpression) != nil
+                    || lower.hasSuffix("available (1)") {
                     result[cid] = true
-                } else if lower.contains("[0]") || lower.contains("false") || lower.contains("available (0)") {
+                } else if lower.range(of: #"(?:^|[\s:=])(?:\[0\]|false)\s*$"#, options: .regularExpression) != nil
+                    || lower.hasSuffix("available (0)") {
                     result[cid] = false
                 }
             }
