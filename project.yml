@@ -36,6 +36,8 @@ targets:
       properties:
         CFBundleDevelopmentRegion: "zh-Hans"
         CFBundleDisplayName: "Scrcpy 高刷远控"
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         CADisableMinimumFrameDuration: YES
         CADisableMinimumFrameDurationOnPhone: YES
         NSBonjourServices:

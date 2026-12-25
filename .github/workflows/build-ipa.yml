@@ -67,6 +67,8 @@ jobs:
       - name: Verify Info.plist Keys & BoringSSL Executable Symbols
         run: |
           APP_PATH="build/ScrcpyKit-120Hz.xcarchive/Products/Applications/ScrcpyApp.app"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$APP_PATH/Info.plist")" = "2.3.0"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' "$APP_PATH/Info.plist")" = "230"
           /usr/libexec/PlistBuddy -c "Print :CADisableMinimumFrameDurationOnPhone" "$APP_PATH/Info.plist"
           /usr/libexec/PlistBuddy -c "Print :CADisableMinimumFrameDuration" "$APP_PATH/Info.plist"
           /usr/libexec/PlistBuddy -c "Print :NSBonjourServices" "$APP_PATH/Info.plist"
