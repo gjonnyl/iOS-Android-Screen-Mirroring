@@ -628,7 +628,8 @@ public final class ScrcpyClient: ObservableObject {
                 PendingDeviceRestoreStore.shared.upsert(rec)
             }
 
-            let framesBeforeOff = self.telemetrySnapshot.totalReceivedFrames
+            let continuityTelemetry = self.decoder.telemetry
+            let framesBeforeOff = continuityTelemetry.totalReceivedFrames
             _ = try? await conn.executeShell("cmd display power-off 0", timeoutSeconds: 3.0)
             try? await Task.sleep(nanoseconds: 300_000_000)
             await self.deviceStateManager.refreshRealScreenState(connection: conn)
@@ -641,10 +642,12 @@ public final class ScrcpyClient: ObservableObject {
             // Frame-continuity watchdog: verify Android ROM actually continues delivering camera frames while screen is off!
             self.screenOffWatchdogTask = Task { [weak self] in
                 try? await Task.sleep(nanoseconds: 3_000_000_000)
-                guard let self, !Task.isCancelled, self.state == .mirroring, self.screenOffPhotographyState.isActive else {
+                guard let self, !Task.isCancelled, self.state == .mirroring,
+                      self.videoSource == .camera, self.decoder.telemetry === continuityTelemetry,
+                      self.screenOffPhotographyState.isActive else {
                     return
                 }
-                let framesAfterOff = self.telemetrySnapshot.totalReceivedFrames
+                let framesAfterOff = continuityTelemetry.totalReceivedFrames
                 if framesAfterOff <= framesBeforeOff {
                     await self.restoreCameraScreenOffDisplay(
                         reason: "检测到安卓系统在息屏后暂停了相机采集，已自动恢复亮屏并降级为常规取景。"

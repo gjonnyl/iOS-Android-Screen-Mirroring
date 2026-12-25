@@ -151,6 +151,40 @@ final class CameraStreamRegressionTests: XCTestCase {
         XCTAssertFalse(client.screenOffPhotographyState.isActive)
     }
 
+    func testCumulativeVideoReceiveCountAcrossWindowsAndReset() throws {
+        let collector = StreamTelemetryCollector()
+        XCTAssertEqual(collector.totalReceivedFrames, 0)
+        collector.recordPacketReceived(byteCount: 1000, now: 100)
+        collector.recordPacketReceived(byteCount: 1000, now: 100.1)
+        collector.recordFrameDecoded(decodeLatencyMs: 2)
+        collector.recordUniqueFramePresented(sequenceId: 1, isGenerated: true, now: 100.2)
+        collector.recordRepeatedVsyncTick()
+        collector.recordAudioSyncSample(audioPtsUs: 10, bufferedMs: 20)
+        collector.recordDecoderDrop()
+        XCTAssertEqual(collector.totalReceivedFrames, 2)
+        let first = collector.flushWindow(now: 101)
+        XCTAssertEqual(first.totalReceivedFrames, 2)
+        XCTAssertEqual(first.totalGeneratedFrames, 1)
+        // An idle window must not fabricate additional received video frames.
+        let idle = collector.flushWindow(now: 102)
+        XCTAssertEqual(idle.receivedFps, 0)
+        XCTAssertEqual(idle.totalReceivedFrames, 2)
+        collector.recordPacketReceived(byteCount: 1000, now: 102.1)
+        XCTAssertEqual(collector.totalReceivedFrames, 3)
+        // Live total advances even while the 1Hz snapshot is unchanged.
+        XCTAssertEqual(collector.flushWindow(now: 102.2).totalReceivedFrames, 2)
+        let next = collector.flushWindow(now: 103)
+        XCTAssertEqual(next.totalReceivedFrames, 3)
+        let encoded = try JSONEncoder().encode(next)
+        XCTAssertEqual(try JSONDecoder().decode(StreamTelemetrySnapshot.self, from: encoded), next)
+        XCTAssertEqual(StreamTelemetrySnapshot.provenanceMap["totalReceivedFrames"], .directMeasured)
+        collector.reset()
+        XCTAssertEqual(collector.totalReceivedFrames, 0)
+        XCTAssertEqual(collector.flushWindow(now: 104).totalReceivedFrames, 0)
+        collector.recordPacketReceived(byteCount: 1000, now: 104.1)
+        XCTAssertEqual(collector.flushWindow(now: 105).totalReceivedFrames, 1)
+    }
+
     func testStreamTelemetryLastDisplayHzStartsAtZeroAndResetsCleanly() {
         let collector = StreamTelemetryCollector()
         collector.updateMeasuredDisplayRefreshHz(120.0)

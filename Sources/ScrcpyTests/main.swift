@@ -228,9 +228,20 @@ do {
     }
     collector.updateMeasuredDisplayRefreshHz(120.0)
     let snap = collector.flushWindow(now: t0 + 1.01)
+    assertEqual(snap.totalReceivedFrames, 120, "Cumulative receive count matches video packets")
+    assertEqual(collector.totalReceivedFrames, 120, "Live receive counter matches 1Hz snapshot")
     assertEqual(snap.totalPresentedFrames, 120, "Duplicate VSync ticks must not increment unique presented frames")
     assertTrue(snap.presentedFps > 110.0 && snap.presentedFps < 125.0, "Presented FPS accurate around 120")
     assertTrue(!snap.isNotTrue120(requestedFps: 120), "True 120Hz/120FPS should not trigger warning")
+
+    let idle = collector.flushWindow(now: t0 + 2.01)
+    assertEqual(idle.totalReceivedFrames, 120, "Idle window does not advance cumulative receive count")
+    assertEqual(idle.receivedFps, 0.0, "Idle window has zero receive FPS")
+    collector.recordPacketReceived(byteCount: 8000, now: t0 + 2.1)
+    assertEqual(collector.totalReceivedFrames, 121, "Receive increments independently of rendering")
+    assertEqual(collector.flushWindow(now: t0 + 3.01).totalReceivedFrames, 121, "Total survives window rollover")
+    collector.reset()
+    assertEqual(collector.totalReceivedFrames, 0, "Session reset clears receive total")
 
     // Verify "Not True 120" detection when display is capped at 60Hz
     let cap60 = StreamTelemetrySnapshot(receivedFps: 118, decodedFps: 118, presentedFps: 60, displayRefreshHz: 60)

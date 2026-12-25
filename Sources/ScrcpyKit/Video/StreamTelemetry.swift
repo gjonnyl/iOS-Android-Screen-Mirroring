@@ -44,6 +44,8 @@ public struct StreamTelemetrySnapshot: Sendable, Equatable, Codable {
     public let touchDispatchP50Ms: Double?
     public let touchDispatchP95Ms: Double?
     public let idrResetCount: Int
+    /// Cumulative non-configuration video packets received in this collector session.
+    public let totalReceivedFrames: UInt64
     public let totalPresentedFrames: UInt64
     public let totalGeneratedFrames: UInt64
     public let isDirectLayerMode: Bool
@@ -78,6 +80,7 @@ public struct StreamTelemetrySnapshot: Sendable, Equatable, Codable {
         touchDispatchP50Ms: Double? = nil,
         touchDispatchP95Ms: Double? = nil,
         idrResetCount: Int = 0,
+        totalReceivedFrames: UInt64 = 0,
         totalPresentedFrames: UInt64 = 0,
         totalGeneratedFrames: UInt64 = 0,
         isDirectLayerMode: Bool = false,
@@ -111,6 +114,7 @@ public struct StreamTelemetrySnapshot: Sendable, Equatable, Codable {
         self.touchDispatchP50Ms = touchDispatchP50Ms
         self.touchDispatchP95Ms = touchDispatchP95Ms
         self.idrResetCount = idrResetCount
+        self.totalReceivedFrames = totalReceivedFrames
         self.totalPresentedFrames = totalPresentedFrames
         self.totalGeneratedFrames = totalGeneratedFrames
         self.isDirectLayerMode = isDirectLayerMode
@@ -140,6 +144,7 @@ public struct StreamTelemetrySnapshot: Sendable, Equatable, Codable {
             "sourceCaptureFps": .unavailable,
             "encoderOutputFps": .unavailable,
             "receivedFps": .directMeasured,
+            "totalReceivedFrames": .directMeasured,
             "decodedFps": .directMeasured,
             "generatedFps": .directMeasured,
             "presentedFps": .directMeasured,
@@ -170,6 +175,7 @@ public final class StreamTelemetryCollector: @unchecked Sendable {
     private var repeatedVsyncInWindow: Int = 0
     private var bytesInWindow: Int = 0
 
+    private var totalReceived: UInt64 = 0
     private var totalPresented: UInt64 = 0
     private var totalGenerated: UInt64 = 0
     private var lastPresentedSequenceId: UInt64 = 0
@@ -213,6 +219,7 @@ public final class StreamTelemetryCollector: @unchecked Sendable {
         lock.withLock {
             if windowStartUptime == 0 { windowStartUptime = now }
             receivedInWindow += 1
+            totalReceived &+= 1
             bytesInWindow += byteCount
             if ptsUs > 0 { latestVideoPtsUs = ptsUs }
 
@@ -225,6 +232,11 @@ public final class StreamTelemetryCollector: @unchecked Sendable {
             }
             lastArrivalTime = now
         }
+    }
+
+    /// Live, lock-protected total; independent of the 1 Hz HUD snapshot.
+    public var totalReceivedFrames: UInt64 {
+        lock.withLock { totalReceived }
     }
 
     public func recordFrameDecoded(decodeLatencyMs: Double) {
@@ -345,6 +357,8 @@ public final class StreamTelemetryCollector: @unchecked Sendable {
         lock.withLock {
             if windowStartUptime == 0 {
                 windowStartUptime = now
+                // Report the actual measured refresh even before the first full receive window.
+                latestSnapshot = StreamTelemetrySnapshot(displayRefreshHz: lastDisplayHz, totalReceivedFrames: totalReceived)
                 return latestSnapshot
             }
             let elapsed = now - windowStartUptime
@@ -415,6 +429,7 @@ public final class StreamTelemetryCollector: @unchecked Sendable {
                 touchDispatchP50Ms: touchP50,
                 touchDispatchP95Ms: touchP95,
                 idrResetCount: idrResets,
+                totalReceivedFrames: totalReceived,
                 totalPresentedFrames: totalPresented,
                 totalGeneratedFrames: totalGenerated,
                 isDirectLayerMode: directLayerMode,
@@ -448,6 +463,7 @@ public final class StreamTelemetryCollector: @unchecked Sendable {
             presentedInWindow = 0
             repeatedVsyncInWindow = 0
             bytesInWindow = 0
+            totalReceived = 0
             totalPresented = 0
             totalGenerated = 0
             lastPresentedSequenceId = 0
