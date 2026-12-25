@@ -314,7 +314,7 @@ public final class MetalVideoView: UIView {
         let pixelBuffer = frame.pixelBuffer
         let yWidth = CVPixelBufferGetWidthOfPlane(pixelBuffer, 0)
         let yHeight = CVPixelBufferGetHeightOfPlane(pixelBuffer, 0)
-        let uvWidth = CVPixelBufferGetWidthOfPlane(pixelBuffer, 1)
+        let uvPlaneWidth = CVPixelBufferGetWidthOfPlane(pixelBuffer, 1)
         let uvHeight = CVPixelBufferGetHeightOfPlane(pixelBuffer, 1)
 
         var yCVTex: CVMetalTexture?
@@ -326,7 +326,7 @@ public final class MetalVideoView: UIView {
         )
         let uvStatus = CVMetalTextureCacheCreateTextureFromImage(
             kCFAllocatorDefault, textureCache, pixelBuffer, nil,
-            .rg8Unorm, uvWidth, uvHeight, 1, &uvCVTex
+            .rg8Unorm, uvPlaneWidth, uvHeight, 1, &uvCVTex
         )
 
         guard yStatus == kCVReturnSuccess, uvStatus == kCVReturnSuccess,
