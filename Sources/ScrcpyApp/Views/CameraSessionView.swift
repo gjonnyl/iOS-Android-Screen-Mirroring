@@ -457,14 +457,14 @@ public struct CameraSessionView: View {
                 format: "收 %.1f · 解 %.1f · %.1f Mbps · %@",
                 snap.receivedFps,
                 snap.decodedFps,
-                snap.bitrateMbps,
+                snap.receiveBitrateMbps,
                 client.videoCodec.serverArgumentValue.uppercased()
             ))
             .font(.system(size: 9.5, design: .monospaced))
             .foregroundColor(.white.opacity(0.85))
 
             if client.audioEnabled {
-                let syncStr = snap.audioSyncOffsetMs.map { String(format: "音画差 %+.0fms", $0) } ?? "麦克风采集已连"
+                let syncStr = snap.avSyncOffsetMs.map { String(format: "音画差 %+.0fms", $0) } ?? "麦克风采集已连"
                 Text(String(format: "MIC %@ · 缓冲 %.0fms", syncStr, client.audioTelemetry.bufferedMs))
                     .font(.system(size: 9.5, design: .monospaced))
                     .foregroundColor(.cyan.opacity(0.95))

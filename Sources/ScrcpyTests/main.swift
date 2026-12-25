@@ -472,7 +472,17 @@ do {
 
     // ⑤ Esports preset forces interpolation OFF
     var prof = ConnectionProfile()
-    var esp = PerformancePresetParameters.defaultEsports
+    // Construct from a separate module, as the app's preset save button does.
+    var esp = PerformancePresetParameters(
+        resolution: 1920, fps: 120, bitrateMbps: 14.0,
+        codec: .h264, renderBackend: .videoToolboxMetal,
+        interpolationMode: .off, enableLowLatencyCodecOptions: true,
+        enableH264SpsReorderPatch: true, audioBufferMs: 20.0
+    )
+    assertEqual(esp, .defaultEsports, "Public preset initializer preserves all fields")
+    let snapshot = StreamTelemetrySnapshot(receiveBitrateMbps: 12.5, avSyncOffsetMs: 4.0)
+    assertEqual(snapshot.receiveBitrateMbps, 12.5, "Camera HUD receives measured bitrate")
+    assertEqual(snapshot.avSyncOffsetMs, Optional(4.0), "Camera HUD reads estimated A/V offset")
     esp.interpolationMode = .metalOpticalFlow
     prof.applyDualPreset(.esportsUltraLowLatency, params: esp)
     assertEqual(prof.interpolationMode, .off, "Esports mode keeps interpolation OFF")

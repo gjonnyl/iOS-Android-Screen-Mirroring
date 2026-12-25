@@ -201,6 +201,29 @@ public struct PerformancePresetParameters: Codable, Equatable, Sendable {
     public var enableH264SpsReorderPatch: Bool
     public var audioBufferMs: Double
 
+    /// Explicit public initializer for clients importing ScrcpyKit as a separate module.
+    public init(
+        resolution: Int,
+        fps: Int,
+        bitrateMbps: Double,
+        codec: ScrcpyVideoCodec,
+        renderBackend: ScrcpyRenderBackend,
+        interpolationMode: FrameInterpolationMode,
+        enableLowLatencyCodecOptions: Bool,
+        enableH264SpsReorderPatch: Bool,
+        audioBufferMs: Double
+    ) {
+        self.resolution = resolution
+        self.fps = fps
+        self.bitrateMbps = bitrateMbps
+        self.codec = codec
+        self.renderBackend = renderBackend
+        self.interpolationMode = interpolationMode
+        self.enableLowLatencyCodecOptions = enableLowLatencyCodecOptions
+        self.enableH264SpsReorderPatch = enableH264SpsReorderPatch
+        self.audioBufferMs = audioBufferMs
+    }
+
     public static var defaultEsports: PerformancePresetParameters {
         PerformancePresetParameters(
             resolution: 1920,
