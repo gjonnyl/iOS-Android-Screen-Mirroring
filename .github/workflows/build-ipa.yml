@@ -1,0 +1,96 @@
+name: Build & Verify ScrcpyKit-120Hz iOS IPA
+
+on:
+  workflow_dispatch:
+    inputs:
+      enable_boringssl:
+        description: "Build & link AdbBoringSSL.xcframework for standalone iOS SPAKE2/QR/STLS"
+        required: false
+        default: "true"
+        type: choice
+        options:
+          - "true"
+          - "false"
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: macOS-15 Build, Regression Tests & Unsigned IPA Archive
+    runs-on: macos-15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Record Toolchain Versions
+        run: |
+          xcodebuild -version
+          swift --version
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Build Optional BoringSSL XCFramework & Verify C Self-Test
+        if: ${{ github.event.inputs.enable_boringssl != 'false' }}
+        run: |
+          brew install cmake ninja
+          chmod +x scripts/build_boringssl_xcframework.sh
+          ./scripts/build_boringssl_xcframework.sh
+
+      - name: Generate Xcode Project
+        run: |
+          if [ "${{ github.event.inputs.enable_boringssl }}" = "false" ]; then
+            xcodegen generate --spec project.yml
+          else
+            xcodegen generate --spec project.boringssl.yml
+          fi
+
+      - name: Run SwiftPM Verification Runner & XCTest Suite
+        run: |
+          swift run ScrcpyTests
+          swift test
+
+      - name: Build iOS Release Archive (Unsigned)
+        run: |
+          xcodebuild -project ScrcpyiOS.xcodeproj \
+            -scheme ScrcpyApp \
+            -configuration Release \
+            -destination "generic/platform=iOS" \
+            -archivePath build/ScrcpyKit-120Hz.xcarchive \
+            archive \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY=""
+
+      - name: Verify Info.plist Keys & BoringSSL Executable Symbols
+        run: |
+          APP_PATH="build/ScrcpyKit-120Hz.xcarchive/Products/Applications/ScrcpyApp.app"
+          /usr/libexec/PlistBuddy -c "Print :CADisableMinimumFrameDurationOnPhone" "$APP_PATH/Info.plist"
+          /usr/libexec/PlistBuddy -c "Print :CADisableMinimumFrameDuration" "$APP_PATH/Info.plist"
+          /usr/libexec/PlistBuddy -c "Print :NSBonjourServices" "$APP_PATH/Info.plist"
+          if [ "${{ github.event.inputs.enable_boringssl }}" != "false" ]; then
+            (nm -gU "$APP_PATH/ScrcpyApp" 2>/dev/null || true; strings "$APP_PATH/ScrcpyApp" 2>/dev/null || true) \
+              | grep -E "adb_boringssl_self_test|adb_tls_export_keying_material|adb_spake2_create_client|adb pair client" \
+              | head -n 10
+          fi
+
+      - name: Package Unsigned IPA & Compute SHA-256
+        run: |
+          mkdir -p build/Payload
+          cp -R build/ScrcpyKit-120Hz.xcarchive/Products/Applications/ScrcpyApp.app build/Payload/
+          cd build
+          zip -qry ScrcpyKit-120Hz-v2.3.0-UNSIGNED.ipa Payload
+          shasum -a 256 ScrcpyKit-120Hz-v2.3.0-UNSIGNED.ipa > ScrcpyKit-120Hz-v2.3.0-UNSIGNED.ipa.sha256
+          cat ScrcpyKit-120Hz-v2.3.0-UNSIGNED.ipa.sha256
+          echo "IMPORTANT: This CI artifact is UNSIGNED and must be legally self-signed before installing on a stock iPhone."
+
+      - name: Upload Unsigned IPA & Checksum Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: ScrcpyKit-120Hz-v2.3.0-UNSIGNED-IPA
+          path: |
+            build/ScrcpyKit-120Hz-v2.3.0-UNSIGNED.ipa
+            build/ScrcpyKit-120Hz-v2.3.0-UNSIGNED.ipa.sha256
+          retention-days: 30

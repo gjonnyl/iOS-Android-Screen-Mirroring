@@ -1,0 +1,756 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		14A3D63969235D3F89BFAD58 /* ScrcpyKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = E46E9F589B2EECFBF1D75222 /* ScrcpyKit.framework */; };
+		309469F8E1B56F70AC89A634 /* DeviceDiscoveryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7D2B5A6616DD261C2599D09 /* DeviceDiscoveryView.swift */; };
+		3DEA27349DDF45303E5928FB /* Data+Binary.swift in Sources */ = {isa = PBXBuildFile; fileRef = E26DAC775207AD3C55442F91 /* Data+Binary.swift */; };
+		47ED1ECF7487FF9AA02D4390 /* AdbPairService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 661D32CB951F8E303A3B2DEE /* AdbPairService.swift */; };
+		4FC86FDA728883541C46A4E1 /* RecordingsListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2661B40E3D09AD19530DDB2E /* RecordingsListView.swift */; };
+		5030EE7DDAE466FE7B258DB3 /* scrcpy-server.jar in Resources */ = {isa = PBXBuildFile; fileRef = AF6160161D4E79771911FBDE /* scrcpy-server.jar */; };
+		52265AC84DB025335C121B41 /* AdbMessage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EA3F566E22C450B2F03EBB4 /* AdbMessage.swift */; };
+		576DF363A555846EAB17DEDD /* AdbStream.swift in Sources */ = {isa = PBXBuildFile; fileRef = 50FC3F9AF3EC9579F27E9F1A /* AdbStream.swift */; };
+		5B216A7BC8725E7B43F8E049 /* ScrcpyKit.framework in Embed Frameworks */ = {isa = PBXBuildFile; fileRef = E46E9F589B2EECFBF1D75222 /* ScrcpyKit.framework */; settings = {ATTRIBUTES = (CodeSignOnCopy, RemoveHeadersOnCopy, ); }; };
+		5D93C86DAC37602340DD55DD /* scrcpy-server.jar in Resources */ = {isa = PBXBuildFile; fileRef = 8E6C177C605DE22326A835A0 /* scrcpy-server.jar */; };
+		5FB54020167209612A7E0566 /* NaluParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19234E8311B76C7656FA11F2 /* NaluParser.swift */; };
+		7178FCC85D0878C48F691C6E /* ScrcpyDeviceMessage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1312DB527D9AEF46EDCFED2C /* ScrcpyDeviceMessage.swift */; };
+		7E10853161D2BC045D36137A /* StreamRecorder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 148AF5DA66FB9E6577324878 /* StreamRecorder.swift */; };
+		827848672232F70AC5EB16AB /* ConnectionProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = E159E109C1FD4E966EF79F23 /* ConnectionProfile.swift */; };
+		8B62DEC3D81A5E6B8A99C68E /* MirrorSessionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7B4C1330C4C6B0C1F6EF4D32 /* MirrorSessionView.swift */; };
+		8F251428283091408AF3E90C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 40318CECC7AD14DFD2D279DE /* Assets.xcassets */; };
+		AA067D17A7C5587158E1DF6F /* AdbConnection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8731DAA9D092F0684938AFE6 /* AdbConnection.swift */; };
+		AF8109F7351004E69FD020CA /* ProfileManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA8C3772A250BFC2B149A124 /* ProfileManager.swift */; };
+		B1DAEF532C281FBC71009476 /* VideoToolboxDecoder.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFD50D7482F2B713C25B68D9 /* VideoToolboxDecoder.swift */; };
+		B21914CBDB75BD79806B9E57 /* ScrcpyClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = C2E56D51BCF1C701C7CF32AE /* ScrcpyClient.swift */; };
+		B5C561A08463392D6C2D9581 /* ScrcpyControlMessage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75B51CC38D456EB0FD6A56E5 /* ScrcpyControlMessage.swift */; };
+		B626013D495E7D7E4B61EBE5 /* PcmAudioPlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 843E7EA6980EF25A0A9A9E1D /* PcmAudioPlayer.swift */; };
+		D14A77F9AF8B48FAA52EE20A /* ScrcpyProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = D76546B7AF51A92846003C6A /* ScrcpyProtocol.swift */; };
+		D49B5A184152842C434AFC05 /* ScrcpyApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD05055BDC561C4DA67945AE /* ScrcpyApp.swift */; };
+		D934A94B055568E50E58BAD9 /* AdbCrypto.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E86C726647F4D51EE9CC44D /* AdbCrypto.swift */; };
+		E0C56A04A3112A8357397F7A /* ScrcpyVideoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D225972BBD5EA5404B65878 /* ScrcpyVideoView.swift */; };
+		E53B897CB48739B0298C1996 /* GestureController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D6861E1B020D5C9BB897F763 /* GestureController.swift */; };
+		EFF80D6ED996DA43683CA0A2 /* AdbSyncService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 263E9A2E3FB170988357A050 /* AdbSyncService.swift */; };
+		4322CD8F32697B06495CB99E /* AdbAuthRateLimiter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87AD9890DAEC1B4D018EDCB0 /* AdbAuthRateLimiter.swift */; };
+		704B7BE05766206BB510A3D7 /* AdbBonjourBrowser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 692C7DC8483865006CA51501 /* AdbBonjourBrowser.swift */; };
+		FA4FF178020C20566B4E1060 /* AdbPairingProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8ECD84543170CD294E4B1361 /* AdbPairingProtocol.swift */; };
+		7FA45B04A31E0E8BB20067A0 /* ByteAccumulator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 896872EFD87F05981DCB1A18 /* ByteAccumulator.swift */; };
+		58531B5E5AF78E76BE59762A /* DisplayCapabilities.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C766E42896FE21C1C89DA2A /* DisplayCapabilities.swift */; };
+		2795C1D968AE6C5DA982971B /* StreamTelemetry.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3E2F33C42E81653BD9E7E96 /* StreamTelemetry.swift */; };
+		5AFA3BE0DFB4CF5DE262FCA6 /* H264SpsLowLatencyPatcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = A21DFA3492FC39B811DEA374 /* H264SpsLowLatencyPatcher.swift */; };
+		2C264EF84F98AF23E52B8609 /* MetalVideoRenderer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BCF2C6F17519FDD23EB20FD /* MetalVideoRenderer.swift */; };
+		3D01520DE85D5E5CFBD3B292 /* AdbTrustedPeersStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4D4751ECAF710E0326DA4F2 /* AdbTrustedPeersStore.swift */; };
+		577AE07D04DE5B32FD907C4E /* AdbQrPairing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DB9E41BF464E768BE63923C /* AdbQrPairing.swift */; };
+		C9CADC2E592D79958FD70EE0 /* AdbPairingStateMachine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6C8BB00AC7130DAB161B86CC /* AdbPairingStateMachine.swift */; };
+		324BDEE51DE018C00D470B0D /* AdbShellHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 305F76D0B849C9924A18EA4D /* AdbShellHelper.swift */; };
+		6550E978CD082DD8F78BD073 /* AndroidDeviceStateManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BF2F2766F3F3DAC3E22C089 /* AndroidDeviceStateManager.swift */; };
+		11488C700369D94FE5A10DB1 /* PrivacyAndAuthorizationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = C85344A44BE735542B635117 /* PrivacyAndAuthorizationManager.swift */; };
+		6534F716F2C1FA9255907F18 /* DisplayAspectManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CC7177184A578A7D15B38B4 /* DisplayAspectManager.swift */; };
+		46DE28A3C7B9F60EEBBE88AA /* GameGestureConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = CAB0829CC323194780696163 /* GameGestureConfig.swift */; };
+		ECE69E0F9B0B59B16E375C68 /* FrameInterpolationEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = C049477DE4B56DBFEDCB8580 /* FrameInterpolationEngine.swift */; };
+		AAAB5FABC5FB1D4F07F33BFA /* TelemetryDiagnosticsLogger.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9BA73CF89E227E1B519A6CB8 /* TelemetryDiagnosticsLogger.swift */; };
+		BE38D2C08B7AD568BEEE56EA /* PerformanceBenchmarkRunner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 438D6FA12A551DD82180E852 /* PerformanceBenchmarkRunner.swift */; };
+		17C08F1D07D533C7256F5011 /* GameModeSettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5D33945804384BB9DDAE173 /* GameModeSettingsView.swift */; };
+		D44625286A079CC02EE92500 /* DiagnosticsDashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF36E36B3B30C1E1FB26CFA1 /* DiagnosticsDashboardView.swift */; };
+		21E6F414E8543D91EA1BE8B1 /* SecurityAuthorizationSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E6527E714AF81FCDE3CD10F /* SecurityAuthorizationSheet.swift */; };
+		E0840233EA6C1022CD7907D4 /* CameraModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF4EE9560A910FBFB477B3F7 /* CameraModels.swift */; };
+		28DD667CD45BF3CFEE5F710F /* CameraCapabilityProber.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B51F56BDBFF732DBD611BF7 /* CameraCapabilityProber.swift */; };
+		B868CF44F5D2863779C7C64B /* CameraFrameAnalyzer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 470B93618801D7BAA5134BB9 /* CameraFrameAnalyzer.swift */; };
+		4E8FE799AC64FA39046460E3 /* CameraProfileManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9F7A0D79BC6D2E6A7E2CF59 /* CameraProfileManager.swift */; };
+		1C3650E99167D3A22AC246D2 /* CameraSetupTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 283440C38A00CCBF7E30965C /* CameraSetupTabView.swift */; };
+		419937FE7B34AB5A589175C3 /* CameraSessionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 879CCDDA6130895247C90B44 /* CameraSessionView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		FA7A58CA8A2D53B09D274171 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 9685A42C749673D66C5D9C09 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 4CBD420041FD8BF2BAEF296B;
+			remoteInfo = ScrcpyKit;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		7289E17EAD566AB3A7124409 /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+				5B216A7BC8725E7B43F8E049 /* ScrcpyKit.framework in Embed Frameworks */,
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		1312DB527D9AEF46EDCFED2C /* ScrcpyDeviceMessage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScrcpyDeviceMessage.swift; sourceTree = "<group>"; };
+		148AF5DA66FB9E6577324878 /* StreamRecorder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreamRecorder.swift; sourceTree = "<group>"; };
+		19234E8311B76C7656FA11F2 /* NaluParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NaluParser.swift; sourceTree = "<group>"; };
+		263E9A2E3FB170988357A050 /* AdbSyncService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdbSyncService.swift; sourceTree = "<group>"; };
+		2661B40E3D09AD19530DDB2E /* RecordingsListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecordingsListView.swift; sourceTree = "<group>"; };
+		3EA3F566E22C450B2F03EBB4 /* AdbMessage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdbMessage.swift; sourceTree = "<group>"; };
+		40318CECC7AD14DFD2D279DE /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		50FC3F9AF3EC9579F27E9F1A /* AdbStream.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdbStream.swift; sourceTree = "<group>"; };
+		661D32CB951F8E303A3B2DEE /* AdbPairService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdbPairService.swift; sourceTree = "<group>"; };
+		6D225972BBD5EA5404B65878 /* ScrcpyVideoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScrcpyVideoView.swift; sourceTree = "<group>"; };
+		75B51CC38D456EB0FD6A56E5 /* ScrcpyControlMessage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScrcpyControlMessage.swift; sourceTree = "<group>"; };
+		7B4C1330C4C6B0C1F6EF4D32 /* MirrorSessionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MirrorSessionView.swift; sourceTree = "<group>"; };
+		843E7EA6980EF25A0A9A9E1D /* PcmAudioPlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PcmAudioPlayer.swift; sourceTree = "<group>"; };
+		8731DAA9D092F0684938AFE6 /* AdbConnection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdbConnection.swift; sourceTree = "<group>"; };
+		8E6C177C605DE22326A835A0 /* scrcpy-server.jar */ = {isa = PBXFileReference; lastKnownFileType = archive.jar; path = "scrcpy-server.jar"; sourceTree = "<group>"; };
+		8E86C726647F4D51EE9CC44D /* AdbCrypto.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdbCrypto.swift; sourceTree = "<group>"; };
+		9E379745E1AD347EED1D6C89 /* ScrcpyApp.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = ScrcpyApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		AF6160161D4E79771911FBDE /* scrcpy-server.jar */ = {isa = PBXFileReference; lastKnownFileType = archive.jar; path = "scrcpy-server.jar"; sourceTree = "<group>"; };
+		AFD50D7482F2B713C25B68D9 /* VideoToolboxDecoder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VideoToolboxDecoder.swift; sourceTree = "<group>"; };
+		BD05055BDC561C4DA67945AE /* ScrcpyApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScrcpyApp.swift; sourceTree = "<group>"; };
+		C2E56D51BCF1C701C7CF32AE /* ScrcpyClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScrcpyClient.swift; sourceTree = "<group>"; };
+		D6861E1B020D5C9BB897F763 /* GestureController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GestureController.swift; sourceTree = "<group>"; };
+		D76546B7AF51A92846003C6A /* ScrcpyProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScrcpyProtocol.swift; sourceTree = "<group>"; };
+		D7D2B5A6616DD261C2599D09 /* DeviceDiscoveryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceDiscoveryView.swift; sourceTree = "<group>"; };
+		DA8C3772A250BFC2B149A124 /* ProfileManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileManager.swift; sourceTree = "<group>"; };
+		E159E109C1FD4E966EF79F23 /* ConnectionProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectionProfile.swift; sourceTree = "<group>"; };
+		E26DAC775207AD3C55442F91 /* Data+Binary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Data+Binary.swift"; sourceTree = "<group>"; };
+		E46E9F589B2EECFBF1D75222 /* ScrcpyKit.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = ScrcpyKit.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		87AD9890DAEC1B4D018EDCB0 /* AdbAuthRateLimiter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdbAuthRateLimiter.swift; sourceTree = "<group>"; };
+		692C7DC8483865006CA51501 /* AdbBonjourBrowser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdbBonjourBrowser.swift; sourceTree = "<group>"; };
+		8ECD84543170CD294E4B1361 /* AdbPairingProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdbPairingProtocol.swift; sourceTree = "<group>"; };
+		896872EFD87F05981DCB1A18 /* ByteAccumulator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ByteAccumulator.swift; sourceTree = "<group>"; };
+		3C766E42896FE21C1C89DA2A /* DisplayCapabilities.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisplayCapabilities.swift; sourceTree = "<group>"; };
+		C3E2F33C42E81653BD9E7E96 /* StreamTelemetry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StreamTelemetry.swift; sourceTree = "<group>"; };
+		A21DFA3492FC39B811DEA374 /* H264SpsLowLatencyPatcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = H264SpsLowLatencyPatcher.swift; sourceTree = "<group>"; };
+		0BCF2C6F17519FDD23EB20FD /* MetalVideoRenderer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MetalVideoRenderer.swift; sourceTree = "<group>"; };
+		E4D4751ECAF710E0326DA4F2 /* AdbTrustedPeersStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdbTrustedPeersStore.swift; sourceTree = "<group>"; };
+		4DB9E41BF464E768BE63923C /* AdbQrPairing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdbQrPairing.swift; sourceTree = "<group>"; };
+		6C8BB00AC7130DAB161B86CC /* AdbPairingStateMachine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdbPairingStateMachine.swift; sourceTree = "<group>"; };
+		305F76D0B849C9924A18EA4D /* AdbShellHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AdbShellHelper.swift; sourceTree = "<group>"; };
+		0BF2F2766F3F3DAC3E22C089 /* AndroidDeviceStateManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AndroidDeviceStateManager.swift; sourceTree = "<group>"; };
+		C85344A44BE735542B635117 /* PrivacyAndAuthorizationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PrivacyAndAuthorizationManager.swift; sourceTree = "<group>"; };
+		0CC7177184A578A7D15B38B4 /* DisplayAspectManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisplayAspectManager.swift; sourceTree = "<group>"; };
+		CAB0829CC323194780696163 /* GameGestureConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameGestureConfig.swift; sourceTree = "<group>"; };
+		C049477DE4B56DBFEDCB8580 /* FrameInterpolationEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FrameInterpolationEngine.swift; sourceTree = "<group>"; };
+		9BA73CF89E227E1B519A6CB8 /* TelemetryDiagnosticsLogger.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TelemetryDiagnosticsLogger.swift; sourceTree = "<group>"; };
+		438D6FA12A551DD82180E852 /* PerformanceBenchmarkRunner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PerformanceBenchmarkRunner.swift; sourceTree = "<group>"; };
+		E5D33945804384BB9DDAE173 /* GameModeSettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameModeSettingsView.swift; sourceTree = "<group>"; };
+		FF36E36B3B30C1E1FB26CFA1 /* DiagnosticsDashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiagnosticsDashboardView.swift; sourceTree = "<group>"; };
+		1E6527E714AF81FCDE3CD10F /* SecurityAuthorizationSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SecurityAuthorizationSheet.swift; sourceTree = "<group>"; };
+		CF4EE9560A910FBFB477B3F7 /* CameraModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraModels.swift; sourceTree = "<group>"; };
+		3B51F56BDBFF732DBD611BF7 /* CameraCapabilityProber.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraCapabilityProber.swift; sourceTree = "<group>"; };
+		470B93618801D7BAA5134BB9 /* CameraFrameAnalyzer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraFrameAnalyzer.swift; sourceTree = "<group>"; };
+		B9F7A0D79BC6D2E6A7E2CF59 /* CameraProfileManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraProfileManager.swift; sourceTree = "<group>"; };
+		283440C38A00CCBF7E30965C /* CameraSetupTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraSetupTabView.swift; sourceTree = "<group>"; };
+		879CCDDA6130895247C90B44 /* CameraSessionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraSessionView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		1EB2BABAD31E6129D9351482 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				14A3D63969235D3F89BFAD58 /* ScrcpyKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0F72F14F31188F1E3BC87C6D /* Session */ = {
+			isa = PBXGroup;
+			children = (
+				E159E109C1FD4E966EF79F23 /* ConnectionProfile.swift */,
+				D6861E1B020D5C9BB897F763 /* GestureController.swift */,
+				C2E56D51BCF1C701C7CF32AE /* ScrcpyClient.swift */,
+				148AF5DA66FB9E6577324878 /* StreamRecorder.swift */,
+				0BF2F2766F3F3DAC3E22C089 /* AndroidDeviceStateManager.swift */,
+				C85344A44BE735542B635117 /* PrivacyAndAuthorizationManager.swift */,
+				0CC7177184A578A7D15B38B4 /* DisplayAspectManager.swift */,
+				CAB0829CC323194780696163 /* GameGestureConfig.swift */,
+			);
+			path = Session;
+			sourceTree = "<group>";
+		};
+		1356736D48FAF0597E7E3D25 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				9E379745E1AD347EED1D6C89 /* ScrcpyApp.app */,
+				E46E9F589B2EECFBF1D75222 /* ScrcpyKit.framework */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		1902953763A580A091DAB556 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				DA8C3772A250BFC2B149A124 /* ProfileManager.swift */,
+				B9F7A0D79BC6D2E6A7E2CF59 /* CameraProfileManager.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		196CCD8298E8024225E6EACF /* Video */ = {
+			isa = PBXGroup;
+			children = (
+				19234E8311B76C7656FA11F2 /* NaluParser.swift */,
+				6D225972BBD5EA5404B65878 /* ScrcpyVideoView.swift */,
+				AFD50D7482F2B713C25B68D9 /* VideoToolboxDecoder.swift */,
+				3C766E42896FE21C1C89DA2A /* DisplayCapabilities.swift */,
+				C3E2F33C42E81653BD9E7E96 /* StreamTelemetry.swift */,
+				A21DFA3492FC39B811DEA374 /* H264SpsLowLatencyPatcher.swift */,
+				0BCF2C6F17519FDD23EB20FD /* MetalVideoRenderer.swift */,
+				C049477DE4B56DBFEDCB8580 /* FrameInterpolationEngine.swift */,
+				9BA73CF89E227E1B519A6CB8 /* TelemetryDiagnosticsLogger.swift */,
+				438D6FA12A551DD82180E852 /* PerformanceBenchmarkRunner.swift */,
+			);
+			path = Video;
+			sourceTree = "<group>";
+		};
+		4BACE2DADA77CC0AC1CB4BDF /* Adb */ = {
+			isa = PBXGroup;
+			children = (
+				8731DAA9D092F0684938AFE6 /* AdbConnection.swift */,
+				8E86C726647F4D51EE9CC44D /* AdbCrypto.swift */,
+				3EA3F566E22C450B2F03EBB4 /* AdbMessage.swift */,
+				661D32CB951F8E303A3B2DEE /* AdbPairService.swift */,
+				50FC3F9AF3EC9579F27E9F1A /* AdbStream.swift */,
+				263E9A2E3FB170988357A050 /* AdbSyncService.swift */,
+				305F76D0B849C9924A18EA4D /* AdbShellHelper.swift */,
+				E4D4751ECAF710E0326DA4F2 /* AdbTrustedPeersStore.swift */,
+				4DB9E41BF464E768BE63923C /* AdbQrPairing.swift */,
+				6C8BB00AC7130DAB161B86CC /* AdbPairingStateMachine.swift */,
+				87AD9890DAEC1B4D018EDCB0 /* AdbAuthRateLimiter.swift */,
+				692C7DC8483865006CA51501 /* AdbBonjourBrowser.swift */,
+				8ECD84543170CD294E4B1361 /* AdbPairingProtocol.swift */,
+			);
+			path = Adb;
+			sourceTree = "<group>";
+		};
+		4BFCD9B8EC74D10C067587AC /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				40318CECC7AD14DFD2D279DE /* Assets.xcassets */,
+				8E6C177C605DE22326A835A0 /* scrcpy-server.jar */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		5BA522A23585A610849E7526 = {
+			isa = PBXGroup;
+			children = (
+				B25F0996E135739DE10A8A4B /* ScrcpyApp */,
+				A48497DCAB3564ECB1B7AE82 /* ScrcpyKit */,
+				1356736D48FAF0597E7E3D25 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		79A97AE2FF7C5C990F79AF63 /* Audio */ = {
+			isa = PBXGroup;
+			children = (
+				843E7EA6980EF25A0A9A9E1D /* PcmAudioPlayer.swift */,
+			);
+			path = Audio;
+			sourceTree = "<group>";
+		};
+		A48497DCAB3564ECB1B7AE82 /* ScrcpyKit */ = {
+			isa = PBXGroup;
+			children = (
+				4BACE2DADA77CC0AC1CB4BDF /* Adb */,
+				79A97AE2FF7C5C990F79AF63 /* Audio */,
+				B4783701E2E8907DF4CC5CB9 /* Camera */,
+				EA4893B127F9B3575A36590B /* Protocol */,
+				FAE111223A19FEE1E0BEA871 /* Resources */,
+				0F72F14F31188F1E3BC87C6D /* Session */,
+				196CCD8298E8024225E6EACF /* Video */,
+			);
+			name = ScrcpyKit;
+			path = Sources/ScrcpyKit;
+			sourceTree = "<group>";
+		};
+		B25F0996E135739DE10A8A4B /* ScrcpyApp */ = {
+			isa = PBXGroup;
+			children = (
+				BD05055BDC561C4DA67945AE /* ScrcpyApp.swift */,
+				1902953763A580A091DAB556 /* Models */,
+				4BFCD9B8EC74D10C067587AC /* Resources */,
+				D3FD49EF6719570C5BFC78EC /* Views */,
+			);
+			name = ScrcpyApp;
+			path = Sources/ScrcpyApp;
+			sourceTree = "<group>";
+		};
+		D3FD49EF6719570C5BFC78EC /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				D7D2B5A6616DD261C2599D09 /* DeviceDiscoveryView.swift */,
+				7B4C1330C4C6B0C1F6EF4D32 /* MirrorSessionView.swift */,
+				2661B40E3D09AD19530DDB2E /* RecordingsListView.swift */,
+				283440C38A00CCBF7E30965C /* CameraSetupTabView.swift */,
+				879CCDDA6130895247C90B44 /* CameraSessionView.swift */,
+				E5D33945804384BB9DDAE173 /* GameModeSettingsView.swift */,
+				FF36E36B3B30C1E1FB26CFA1 /* DiagnosticsDashboardView.swift */,
+				1E6527E714AF81FCDE3CD10F /* SecurityAuthorizationSheet.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		EA4893B127F9B3575A36590B /* Protocol */ = {
+			isa = PBXGroup;
+			children = (
+				E26DAC775207AD3C55442F91 /* Data+Binary.swift */,
+				75B51CC38D456EB0FD6A56E5 /* ScrcpyControlMessage.swift */,
+				1312DB527D9AEF46EDCFED2C /* ScrcpyDeviceMessage.swift */,
+				D76546B7AF51A92846003C6A /* ScrcpyProtocol.swift */,
+				896872EFD87F05981DCB1A18 /* ByteAccumulator.swift */,
+			);
+			path = Protocol;
+			sourceTree = "<group>";
+		};
+		FAE111223A19FEE1E0BEA871 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				AF6160161D4E79771911FBDE /* scrcpy-server.jar */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		B4783701E2E8907DF4CC5CB9 /* Camera */ = {
+			isa = PBXGroup;
+			children = (
+				CF4EE9560A910FBFB477B3F7 /* CameraModels.swift */,
+				3B51F56BDBFF732DBD611BF7 /* CameraCapabilityProber.swift */,
+				470B93618801D7BAA5134BB9 /* CameraFrameAnalyzer.swift */,
+			);
+			path = Camera;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		34B616F275AA967C49DEB14A /* ScrcpyApp */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = DD7A0F19D4911401E055D0E6 /* Build configuration list for PBXNativeTarget "ScrcpyApp" */;
+			buildPhases = (
+				E9E2FE97B93A6D08B6445899 /* Sources */,
+				F4874C23DE544675C15A2B75 /* Resources */,
+				1EB2BABAD31E6129D9351482 /* Frameworks */,
+				7289E17EAD566AB3A7124409 /* Embed Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				C937EA43028029FB8A1EE71B /* PBXTargetDependency */,
+			);
+			name = ScrcpyApp;
+			packageProductDependencies = (
+			);
+			productName = ScrcpyApp;
+			productReference = 9E379745E1AD347EED1D6C89 /* ScrcpyApp.app */;
+			productType = "com.apple.product-type.application";
+		};
+		4CBD420041FD8BF2BAEF296B /* ScrcpyKit */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5546F14C48CDEFA0A4BBDBF7 /* Build configuration list for PBXNativeTarget "ScrcpyKit" */;
+			buildPhases = (
+				04D24C13F14608A9D070DA90 /* Sources */,
+				07920082122A641D76F8E082 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ScrcpyKit;
+			packageProductDependencies = (
+			);
+			productName = ScrcpyKit;
+			productReference = E46E9F589B2EECFBF1D75222 /* ScrcpyKit.framework */;
+			productType = "com.apple.product-type.framework";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		9685A42C749673D66C5D9C09 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1430;
+				TargetAttributes = {
+				};
+			};
+			buildConfigurationList = 1D07159DA1CF6CDAC4611C7F /* Build configuration list for PBXProject "ScrcpyiOS" */;
+			developmentRegion = "zh-Hans";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+				"zh-Hans",
+			);
+			mainGroup = 5BA522A23585A610849E7526;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 1356736D48FAF0597E7E3D25 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				4CBD420041FD8BF2BAEF296B /* ScrcpyKit */,
+				34B616F275AA967C49DEB14A /* ScrcpyApp */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		07920082122A641D76F8E082 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5030EE7DDAE466FE7B258DB3 /* scrcpy-server.jar in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F4874C23DE544675C15A2B75 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				8F251428283091408AF3E90C /* Assets.xcassets in Resources */,
+				5D93C86DAC37602340DD55DD /* scrcpy-server.jar in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		04D24C13F14608A9D070DA90 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AA067D17A7C5587158E1DF6F /* AdbConnection.swift in Sources */,
+				D934A94B055568E50E58BAD9 /* AdbCrypto.swift in Sources */,
+				52265AC84DB025335C121B41 /* AdbMessage.swift in Sources */,
+				47ED1ECF7487FF9AA02D4390 /* AdbPairService.swift in Sources */,
+				576DF363A555846EAB17DEDD /* AdbStream.swift in Sources */,
+				EFF80D6ED996DA43683CA0A2 /* AdbSyncService.swift in Sources */,
+				827848672232F70AC5EB16AB /* ConnectionProfile.swift in Sources */,
+				3DEA27349DDF45303E5928FB /* Data+Binary.swift in Sources */,
+				E53B897CB48739B0298C1996 /* GestureController.swift in Sources */,
+				5FB54020167209612A7E0566 /* NaluParser.swift in Sources */,
+				B626013D495E7D7E4B61EBE5 /* PcmAudioPlayer.swift in Sources */,
+				B21914CBDB75BD79806B9E57 /* ScrcpyClient.swift in Sources */,
+				B5C561A08463392D6C2D9581 /* ScrcpyControlMessage.swift in Sources */,
+				7178FCC85D0878C48F691C6E /* ScrcpyDeviceMessage.swift in Sources */,
+				D14A77F9AF8B48FAA52EE20A /* ScrcpyProtocol.swift in Sources */,
+				E0C56A04A3112A8357397F7A /* ScrcpyVideoView.swift in Sources */,
+				7E10853161D2BC045D36137A /* StreamRecorder.swift in Sources */,
+				B1DAEF532C281FBC71009476 /* VideoToolboxDecoder.swift in Sources */,
+				3D01520DE85D5E5CFBD3B292 /* AdbTrustedPeersStore.swift in Sources */,
+				577AE07D04DE5B32FD907C4E /* AdbQrPairing.swift in Sources */,
+				C9CADC2E592D79958FD70EE0 /* AdbPairingStateMachine.swift in Sources */,
+				4322CD8F32697B06495CB99E /* AdbAuthRateLimiter.swift in Sources */,
+				704B7BE05766206BB510A3D7 /* AdbBonjourBrowser.swift in Sources */,
+				FA4FF178020C20566B4E1060 /* AdbPairingProtocol.swift in Sources */,
+				7FA45B04A31E0E8BB20067A0 /* ByteAccumulator.swift in Sources */,
+				58531B5E5AF78E76BE59762A /* DisplayCapabilities.swift in Sources */,
+				2795C1D968AE6C5DA982971B /* StreamTelemetry.swift in Sources */,
+				5AFA3BE0DFB4CF5DE262FCA6 /* H264SpsLowLatencyPatcher.swift in Sources */,
+				2C264EF84F98AF23E52B8609 /* MetalVideoRenderer.swift in Sources */,
+				E0840233EA6C1022CD7907D4 /* CameraModels.swift in Sources */,
+				28DD667CD45BF3CFEE5F710F /* CameraCapabilityProber.swift in Sources */,
+				B868CF44F5D2863779C7C64B /* CameraFrameAnalyzer.swift in Sources */,
+				324BDEE51DE018C00D470B0D /* AdbShellHelper.swift in Sources */,
+				6550E978CD082DD8F78BD073 /* AndroidDeviceStateManager.swift in Sources */,
+				11488C700369D94FE5A10DB1 /* PrivacyAndAuthorizationManager.swift in Sources */,
+				6534F716F2C1FA9255907F18 /* DisplayAspectManager.swift in Sources */,
+				46DE28A3C7B9F60EEBBE88AA /* GameGestureConfig.swift in Sources */,
+				ECE69E0F9B0B59B16E375C68 /* FrameInterpolationEngine.swift in Sources */,
+				AAAB5FABC5FB1D4F07F33BFA /* TelemetryDiagnosticsLogger.swift in Sources */,
+				BE38D2C08B7AD568BEEE56EA /* PerformanceBenchmarkRunner.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E9E2FE97B93A6D08B6445899 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				309469F8E1B56F70AC89A634 /* DeviceDiscoveryView.swift in Sources */,
+				8B62DEC3D81A5E6B8A99C68E /* MirrorSessionView.swift in Sources */,
+				AF8109F7351004E69FD020CA /* ProfileManager.swift in Sources */,
+				4FC86FDA728883541C46A4E1 /* RecordingsListView.swift in Sources */,
+				D49B5A184152842C434AFC05 /* ScrcpyApp.swift in Sources */,
+				4E8FE799AC64FA39046460E3 /* CameraProfileManager.swift in Sources */,
+				1C3650E99167D3A22AC246D2 /* CameraSetupTabView.swift in Sources */,
+				419937FE7B34AB5A589175C3 /* CameraSessionView.swift in Sources */,
+				17C08F1D07D533C7256F5011 /* GameModeSettingsView.swift in Sources */,
+				D44625286A079CC02EE92500 /* DiagnosticsDashboardView.swift in Sources */,
+				21E6F414E8543D91EA1BE8B1 /* SecurityAuthorizationSheet.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		C937EA43028029FB8A1EE71B /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 4CBD420041FD8BF2BAEF296B /* ScrcpyKit */;
+			targetProxy = FA7A58CA8A2D53B09D274171 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		0904ADC8CA63CDC44AB09493 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGNING_ALLOWED = NO;
+				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGN_IDENTITY = "";
+				CURRENT_PROJECT_VERSION = 230;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Sources/ScrcpyApp/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 2.3.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.scrcpy.ios.app;
+				PRODUCT_NAME = ScrcpyApp;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		1C9408322D43046D9B9B26A9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		4CD08EF100C91DDD7B1FD567 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "";
+				CURRENT_PROJECT_VERSION = 230;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				ENABLE_BITCODE = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.scrcpy.ios.kit;
+				PRODUCT_NAME = ScrcpyKit;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VERSIONING_SYSTEM = "apple-generic";
+			};
+			name = Release;
+		};
+		69E9AC2790E4BA6CA48A473C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGNING_ALLOWED = NO;
+				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGN_IDENTITY = "";
+				CURRENT_PROJECT_VERSION = 230;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Sources/ScrcpyApp/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 2.3.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.scrcpy.ios.app;
+				PRODUCT_NAME = ScrcpyApp;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		A9F9E3AD7C61343414AEAF5D /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "";
+				CURRENT_PROJECT_VERSION = 230;
+				DEFINES_MODULE = YES;
+				DYLIB_COMPATIBILITY_VERSION = 1;
+				DYLIB_CURRENT_VERSION = 1;
+				DYLIB_INSTALL_NAME_BASE = "@rpath";
+				ENABLE_BITCODE = NO;
+				GENERATE_INFOPLIST_FILE = YES;
+				INSTALL_PATH = "$(LOCAL_LIBRARY_DIR)/Frameworks";
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.scrcpy.ios.kit;
+				PRODUCT_NAME = ScrcpyKit;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VERSIONING_SYSTEM = "apple-generic";
+			};
+			name = Debug;
+		};
+		DA02FF2D3654297281C68028 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1D07159DA1CF6CDAC4611C7F /* Build configuration list for PBXProject "ScrcpyiOS" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DA02FF2D3654297281C68028 /* Debug */,
+				1C9408322D43046D9B9B26A9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		5546F14C48CDEFA0A4BBDBF7 /* Build configuration list for PBXNativeTarget "ScrcpyKit" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A9F9E3AD7C61343414AEAF5D /* Debug */,
+				4CD08EF100C91DDD7B1FD567 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		DD7A0F19D4911401E055D0E6 /* Build configuration list for PBXNativeTarget "ScrcpyApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				69E9AC2790E4BA6CA48A473C /* Debug */,
+				0904ADC8CA63CDC44AB09493 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 9685A42C749673D66C5D9C09 /* Project object */;
+}

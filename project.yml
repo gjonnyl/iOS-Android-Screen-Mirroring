@@ -1,0 +1,73 @@
+name: ScrcpyiOS
+options:
+  bundleIdPrefix: com.scrcpy.ios
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  ScrcpyKit:
+    type: framework
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: Sources/ScrcpyKit
+    settings:
+      base:
+        PRODUCT_NAME: ScrcpyKit
+        PRODUCT_BUNDLE_IDENTIFIER: com.scrcpy.ios.kit
+        GENERATE_INFOPLIST_FILE: YES
+        ENABLE_BITCODE: NO
+        SKIP_INSTALL: YES
+        SWIFT_VERSION: "5.0"
+        DEFINES_MODULE: YES
+
+  ScrcpyApp:
+    type: application
+    platform: iOS
+    deploymentTarget: "16.0"
+    sources:
+      - path: Sources/ScrcpyApp
+        excludes:
+          - Info.plist
+    dependencies:
+      - target: ScrcpyKit
+        embed: true
+    info:
+      path: Sources/ScrcpyApp/Info.plist
+      properties:
+        CFBundleDevelopmentRegion: "zh-Hans"
+        CFBundleDisplayName: "Scrcpy 高刷远控"
+        CADisableMinimumFrameDuration: YES
+        CADisableMinimumFrameDurationOnPhone: YES
+        NSBonjourServices:
+          - "_adb-tls-connect._tcp"
+          - "_adb-tls-pairing._tcp"
+          - "_adb._tcp"
+        NSLocalNetworkUsageDescription: "用于在同一可信局域网内通过 mDNS 自动发现并直连您本人授权的安卓设备（仅局域网直连，不上传数据）。"
+        NSPhotoLibraryAddUsageDescription: "用于将您主动录制的无损远控视频或相机预览截图保存到系统相册。"
+        NSPhotoLibraryUsageDescription: "用于访问并保存您主动录制的远控视频或相机预览截图到系统相册。"
+        UIFileSharingEnabled: YES
+        LSSupportsOpeningDocumentsInPlace: YES
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+    settings:
+      base:
+        PRODUCT_NAME: ScrcpyApp
+        PRODUCT_BUNDLE_IDENTIFIER: com.scrcpy.ios.app
+        MARKETING_VERSION: "2.3.0"
+        CURRENT_PROJECT_VERSION: "230"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_FILE: Sources/ScrcpyApp/Info.plist
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SWIFT_VERSION: "5.0"
+        CODE_SIGN_IDENTITY: ""
+        CODE_SIGNING_REQUIRED: NO
+        CODE_SIGNING_ALLOWED: NO
